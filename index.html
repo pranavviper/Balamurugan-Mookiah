@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balamurugan Mookiah — Architect Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<style>
+:root {
+  --paper: #f6f4ef;
+  --ink: #17202a;
+  --muted: #5b6573;
+  --rule: #d9d5cc;
+  --accent: #1d6b5e;
+  --card: #ffffff;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161c; --ink: #e9e6df; --muted: #a4acb8; --rule: #2a313b; --accent: #6fd3bf; --card: #1a2029;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161c; --ink: #e9e6df; --muted: #a4acb8; --rule: #2a313b; --accent: #6fd3bf; --card: #1a2029;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+* { box-sizing: border-box; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.6; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0; border-top: 1px solid var(--rule); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0 0 12px; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 14px; max-width: 65ch; }
+.eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+
+header.top { padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-size: 1.1rem; font-weight: 600; text-decoration: none; color: var(--ink); }
+.brand-block { display: grid; gap: 2px; }
+.contact-line { display: grid; gap: 4px; font-size: .95rem; color: var(--muted); }
+.contact-line a { color: var(--muted); text-decoration: none; }
+.contact-line a:hover { color: var(--accent); }
+nav.links { display: flex; gap: 18px; flex-wrap: wrap; }
+nav.links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+nav.links a:hover { color: var(--accent); }
+
+.hero { position: relative; padding: 36px 0 80px; border-top: 0; min-height: 560px; display: flex; align-items: center; overflow: hidden; }
+#hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero .wrap { position: relative; z-index: 1; pointer-events: none; }
+.hero .copy { max-width: 640px; background: color-mix(in srgb, var(--paper) 82%, transparent); padding: 18px 20px; border-radius: 8px; pointer-events: auto; }
+.hero .role { font-size: 1.15rem; color: var(--muted); margin: 0 0 20px; max-width: 60ch; }
+.hero .cta { display: inline-block; margin-top: 8px; background: var(--accent); color: var(--paper); padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 36px; }
+.stat { border-top: 2px solid var(--accent); padding-top: 12px; }
+.stat strong { display: block; font-family: var(--display); font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .92rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 24px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; }
+.card p { color: var(--muted); font-size: .97rem; margin: 0; }
+.card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .97rem; }
+.card li { margin-bottom: 6px; }
+
+.job { display: grid; grid-template-columns: 180px 1fr; gap: 6px 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.job:last-child { border-bottom: 0; }
+.job .when { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.job .role-line { color: var(--muted); font-size: .95rem; margin: 0 0 6px; }
+.job ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+.job li { margin-bottom: 4px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tags span { border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; font-size: .9rem; }
+
+form.enquiry { display: grid; gap: 14px; max-width: 560px; margin-top: 20px; }
+form.enquiry label { display: grid; gap: 6px; font-size: .92rem; font-weight: 500; }
+form.enquiry input, form.enquiry textarea { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 11px 12px; }
+form.enquiry textarea { min-height: 130px; resize: vertical; }
+form.enquiry button { justify-self: start; font: inherit; font-weight: 600; background: var(--accent); color: var(--paper); border: 0; border-radius: 6px; padding: 12px 20px; cursor: pointer; }
+#status { min-height: 1.4em; color: var(--muted); font-size: .95rem; margin: 0; }
+footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 640px) {
+  .job { grid-template-columns: 1fr; }
+  .hero { min-height: 520px; }
+  section { padding: 56px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand-block">
+      <a class="brand" href="#top">Balamurugan Mookiah</a>
+      <div class="contact-line">
+        <div><a href="mailto:vmbalamurugan@gmail.com">vmbalamurugan@gmail.com</a></div>
+        <div><a href="tel:+919047950662">+91 9047950662</a></div>
+        <div><a href="#address">Chennai, Tamil Nadu, India</a></div>
+      </div>
+    </div>
+    <nav class="links" aria-label="Sections">
+      <a href="#architecture">Architecture</a>
+      <a href="#experience">Experience</a>
+      <a href="#highlights">Highlights</a>
+      <a href="mailto:vmbalamurugan@gmail.com">Mail ID</a>
+      <a href="#contact">Contact details</a>
+      <a href="#address">Address</a>
+    </nav>
+  </header>
+</div>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Freelance technology architect</p>
+        <h1>Cloud, AI and product architecture for systems that have to work at scale.</h1>
+        <p class="role">Over 20 years designing and delivering cloud-native platforms, AI and ML integrations, and end-to-end product engineering for airlines, shipping companies, and startups.</p>
+        <a class="cta" href="#contact">Start a project</a>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><strong>20+</strong><span>years building software</span></div>
+        <div class="stat reveal"><strong>~40%</strong><span>fewer support tickets after automating incident handling</span></div>
+        <div class="stat reveal"><strong>30+</strong><span>engineers in the in-house team set up at Inchcape Shipping Services</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <p class="eyebrow reveal">Architecture focus</p>
+      <h2 class="reveal">How I design systems</h2>
+      <div class="grid">
+        <div class="card reveal">
+          <h3>Cloud-native on AWS</h3>
+          <p>Architecture on ECS, Lambda, RDS, S3, and CloudFront, with VPC networking, security controls, and CI/CD through CodePipeline.</p>
+        </div>
+        <div class="card reveal">
+          <h3>APIs and microservices</h3>
+          <p>Microservice and REST API architectures with API management, OAuth, and SSO.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Principles and data models</h3>
+          <p>Architecture principles, deployment models, and data models, including GDPR-compliant designs where required.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Scale and risk</h3>
+          <p>Scalability, technology selection, and technical risk reviews from MVP to production.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Integration</h3>
+          <p>Integration architectures with Boomi and Kafka, and AI and ML integration into existing systems.</p>
+        </div>
+        <div class="card reveal">
+          <h3>AI in products</h3>
+          <p>Generative AI prompting and fine-tuning, and AI agents that automate support workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="reveal">Career</h2>
+
+      <div class="job reveal">
+        <div class="when">Oct 2024 – Present</div>
+        <div>
+          <h3>Freelancing</h3>
+          <p class="role-line">Freelance Technology Architect</p>
+          <p class="muted">Architecture, cloud, and AI work for clients on a project basis.</p>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="when">Jun 2022 – Sep 2024</div>
+        <div>
+          <h3>Inchcape Shipping Services, Chennai</h3>
+          <p class="role-line">Solution Architect</p>
+          <ul>
+            <li>Owned IT architecture principles and guidelines, mapping them to enterprise artifacts.</li>
+            <li>Led end-to-end solution design and technology team management (30+ members).</li>
+            <li>Managed technical debt, technology risk, and project reviews for compliance with architecture principles.</li>
+            <li>Oversaw technology portfolio management and established IT architecture governance.</li>
+            <li>Integrated multiple systems handling financial transactions via Boomi and AWS.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="when">2005 – 2022</div>
+        <div>
+          <h3>Tata Consultancy Services (TCS)</h3>
+          <ul>
+            <li><strong>Associate Consultant, Amsterdam (2019–2022):</strong> Led modernization of KLM HR's application landscape on Azure, with SAP and SuccessFactors integrations. Designed GDPR-compliant data models and touchless solutions for KLM Airlines.</li>
+            <li><strong>Solution Architect, Chennai (2017–2019):</strong> Delivered business and technology architecture, and RESTful services for KLM's check-in applications with CI/CD pipelines.</li>
+            <li><strong>Technical Architect and Team Leader, Amsterdam (2010–2017):</strong> Managed teams for KLM's kiosk and internet check-in redesigns (Angular, Node.js, Spring Boot).</li>
+            <li><strong>Developer, Chennai (2005–2010):</strong> ESB middleware for the British Airways Travel Service Platform, and proof-of-concept work at the TCS Innovation Lab.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tags reveal" aria-label="Skills">
+        <span>AWS</span><span>Cloud-native design</span><span>AI/ML integration</span><span>Generative AI</span><span>Boomi</span><span>Kafka</span><span>Docker</span><span>Microservices</span><span>REST APIs</span><span>OAuth and SSO</span><span>Spring Boot</span><span>Java</span><span>Python</span><span>Node.js</span><span>Angular</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <div class="wrap">
+      <p class="eyebrow reveal">Highlights</p>
+      <div class="grid">
+        <div class="card reveal"><h3>2024 · Inchcape</h3><p>Automated incident handling with Boomi workflows and Boomi AI agents, cutting support tickets handled by the team by about 40%.</p></div>
+        <div class="card reveal"><h3>2022 · Inchcape</h3><p>Set up the in-house technology team, transitioning from Hexaware, including team formation, knowledge transfer, and training.</p></div>
+        <div class="card reveal"><h3>2022 · KLM</h3><p>Introduced touchless QR code scanning for tickets and boarding passes at airport kiosks during COVID-19, without major new investment.</p></div>
+        <div class="card reveal"><h3>2021 · TCS</h3><p>Won two awards in TCS Airline Hackathons for Sustainability and Innovation.</p></div>
+      </div>
+      <p class="muted reveal" style="margin-top:22px">Education: MCA, Computer Applications, Alagappa University (2005) · BSc Computer Science, Madurai Kamaraj University (2002). Languages: English and Tamil.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="reveal">Tell me about your project</h2>
+      <p id="address" class="reveal"><strong>Address:</strong> Chennai, Tamil Nadu, India</p>
+      <p class="muted reveal">Based in Chennai, India. I work with clients remotely and on-site when a project calls for it.</p>
+      <form class="enquiry" id="enquiry" novalidate>
+        <label>Name <input id="f-name" type="text" autocomplete="name" required></label>
+        <label>Email <input id="f-email" type="email" autocomplete="email" required></label>
+        <label>Project details <textarea id="f-message" required></textarea></label>
+        <button type="submit">Send enquiry</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Balamurugan Mookiah · Freelance technology architect · Chennai, India</div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('hero-canvas');
+const hero = canvas.parentElement;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+camera.position.set(0, 0, 9);
+
+const accent = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#1d6b5e');
+const group = new THREE.Group();
+scene.add(group);
+
+const nodeCount = 22;
+const points = [];
+const rng = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(42);
+for (let i = 0; i < nodeCount; i++) {
+  const u = rng() * 2 - 1;
+  const t = rng() * Math.PI * 2;
+  const r = 2.6 + rng() * 1.2;
+  const s = Math.sqrt(1 - u * u);
+  points.push(new THREE.Vector3(r * s * Math.cos(t), r * u, r * s * Math.sin(t)));
+}
+
+const nodeGeo = new THREE.SphereGeometry(0.09, 16, 16);
+const nodeMat = new THREE.MeshBasicMaterial({ color: accent });
+points.forEach(p => {
+  const m = new THREE.Mesh(nodeGeo, nodeMat);
+  m.position.copy(p);
+  group.add(m);
+});
+
+const linePositions = [];
+for (let i = 0; i < points.length; i++) {
+  for (let j = i + 1; j < points.length; j++) {
+    if (points[i].distanceTo(points[j]) < 2.4) {
+      linePositions.push(points[i].x, points[i].y, points[i].z, points[j].x, points[j].y, points[j].z);
+    }
+  }
+}
+const lineGeo = new THREE.BufferGeometry();
+lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.35 }));
+group.add(lines);
+
+function resize() {
+  const w = hero.clientWidth;
+  const h = hero.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+resize();
+window.addEventListener('resize', resize);
+
+let targetX = 0, targetY = 0;
+window.addEventListener('pointermove', (e) => {
+  targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+  targetY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+});
+
+renderer.setAnimationLoop(() => {
+  if (!reduceMotion) group.rotation.y += 0.0015;
+  group.rotation.x += (targetX - group.rotation.x) * 0.04;
+  group.rotation.z += (targetY - group.rotation.z) * 0.04;
+  renderer.render(scene, camera);
+});
+
+gsap.registerPlugin(ScrollTrigger);
+
+if (!reduceMotion) {
+  const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); lenis.scrollTo(target); }
+    });
+  });
+
+  gsap.from('.hero .copy', { y: 30, opacity: 0, duration: 1, ease: 'power3.out' });
+  gsap.utils.toArray('.reveal').forEach((el) => {
+    gsap.from(el, {
+      y: 24,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+    });
+  });
+}
+
+document.getElementById('enquiry').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const status = document.getElementById('status');
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-message').value.trim();
+  if (!name || !email || !msg) {
+    status.textContent = 'Please fill in your name, email, and project details.';
+    return;
+  }
+  status.textContent = 'This form is not connected to an inbox yet, so your message was not sent.';
+});
+</script>
+</body>
+</html>
